@@ -12,4 +12,4 @@ I’m currently an engineer at [Mercor](https://www.mercor.com/) in San Francisc
 
 Previously, I was an engineer at Sepal AI (acquired by Mercor) and at Pump. I graduated from UT Austin in May 2022, studying Mechanical Engineering and Computer Science.
 
-Outside work: hacking projects, working out, reading, playing 2k, investing in real estate, watching the Dallas Cowboys, and playing chess.
+Outside work: hacking projects, working out, reading, investing in real estate, watching the Dallas Cowboys, and playing chess.
