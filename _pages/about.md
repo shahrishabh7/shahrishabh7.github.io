@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-I’m currently an MTS at [Mercor](https://www.mercor.com/) in San Francisco, CA, working on improving Studio QC to scale RL environment quality.
+I’m currently an engineer at [Mercor](https://www.mercor.com/) in San Francisco, CA, working on improving Studio QC to scale RL environment quality.
 
 Previously, I was an engineer at Sepal AI (acquired by Mercor) and at Pump. I graduated from UT Austin in May 2022, studying Mechanical Engineering and Computer Science.
 
