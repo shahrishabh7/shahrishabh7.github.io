@@ -1,5 +1,5 @@
 ---
-permalink: /
+permalink: /about/
 title: "Hi, I’m Rishabh."
 excerpt: "About me"
 author_profile: true

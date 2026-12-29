@@ -1,0 +1,117 @@
+---
+layout: none
+permalink: /
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rishabh Shah</title>
+<meta name="description" content="MTS at Mercor working on Studio QC and RL environment quality.">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fbfbfa; color: #111;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 72px 24px 96px; position: relative; }
+  #knot { position: absolute; top: 40px; right: 8px; width: 150px; height: 150px; cursor: grab; touch-action: none; }
+  #knot:active { cursor: grabbing; }
+  h1 { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 28px; }
+  p { margin: 0 0 20px; max-width: 34em; }
+  a { color: #111; text-decoration: underline; text-decoration-color: #c8c8c4; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: #111; }
+  h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8a86; margin: 48px 0 14px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0 0 10px; }
+  li span { color: #6f6f6a; }
+  .links { margin-top: 56px; color: #6f6f6a; font-size: 15px; }
+  .links a { margin-right: 18px; }
+  @media (max-width: 560px) {
+    main { padding-top: 48px; }
+    #knot { width: 104px; height: 104px; top: 28px; right: 0; }
+    h1 { max-width: 55%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="knot" aria-label="Draggable chrome torus knot"></canvas>
+  <h1>Rishabh Shah</h1>
+
+  <p>I&rsquo;m an MTS at <a href="https://www.mercor.com/">Mercor</a> in San Francisco, working on improving Studio QC to scale RL environment quality.</p>
+
+  <p>Previously, I was an engineer at Sepal AI (acquired by Mercor) and at Pump. I graduated from UT Austin in 2022, studying Mechanical Engineering and Computer Science.</p>
+
+  <p>Outside work: hacking projects, working out, reading, playing 2k, investing in real estate, watching the Dallas Cowboys, and playing chess.</p>
+
+  <h2>Selected work</h2>
+  <ul>
+    <li><a href="https://www.mercor.com/">Mercor — Studio QC</a> <span>· evals &amp; QC for RL environments</span></li>
+    <li><a href="/portfolio/#mosebyai">MosebyAI</a> <span>· AI agent for rental property management</span></li>
+    <li><a href="/portfolio/#mlagent">MLAgent</a> <span>· research agent, SF AGI hackathon</span></li>
+    <li><a href="/portfolio/#str-listing-evaluator">STR Listing Evaluator</a> <span>· Airbnb listing evaluations</span></li>
+    <li><a href="/portfolio/#qrapp">QRApp</a> <span>· iOS NFC contact cards</span></li>
+  </ul>
+
+  <p class="links">
+    <a href="https://github.com/shahrishabh7">GitHub</a>
+    <a href="https://www.linkedin.com/in/shahrishabh2022/">LinkedIn</a>
+    <a href="https://twitter.com/shahrishabh77">Twitter</a>
+    <a href="/cv/">CV</a>
+  </p>
+</main>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas = document.getElementById('knot');
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+camera.position.z = 6.2;
+
+const knot = new THREE.Mesh(
+  new THREE.TorusKnotGeometry(1.15, 0.36, 220, 36),
+  new THREE.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 1, roughness: 0.12 })
+);
+scene.add(knot);
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xbcd2ff, 1.1); rim.position.set(-4, -2, -3); scene.add(rim);
+
+function resize() {
+  const s = canvas.clientWidth;
+  renderer.setSize(s, s, false);
+}
+resize(); addEventListener('resize', resize);
+
+let vx = 0.004, vy = 0.006, dragging = false, px = 0, py = 0;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  vy = (e.clientX - px) * 0.00045; vx = (e.clientY - py) * 0.00045;
+  knot.rotation.y += (e.clientX - px) * 0.012;
+  knot.rotation.x += (e.clientY - py) * 0.012;
+  px = e.clientX; py = e.clientY;
+});
+addEventListener('pointerup', () => dragging = false);
+
+(function tick() {
+  requestAnimationFrame(tick);
+  if (!dragging && !reduced) {
+    knot.rotation.x += vx; knot.rotation.y += vy;
+    vx += (0.0035 - vx) * 0.01; vy += (0.0055 - vy) * 0.01;
+  }
+  renderer.render(scene, camera);
+})();
+</script>
+</body>
+</html>
