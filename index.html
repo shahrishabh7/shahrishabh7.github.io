@@ -9,60 +9,78 @@ permalink: /
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rishabh Shah</title>
 <meta name="description" content="MTS at Mercor working on Studio QC and RL environment quality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light; }
+  :root {
+    --bg: #faf8f3; --text: #2b2a27; --muted: #8a867d; --rule: #e6e1d6; --accent: #b5552d;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+  }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: #fbfbfa; color: #111;
-    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-    font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased; text-transform: lowercase;
   }
-  main { max-width: 640px; margin: 0 auto; padding: 72px 24px 96px; position: relative; }
-  #knot { position: absolute; top: 40px; right: 8px; width: 150px; height: 150px; cursor: grab; touch-action: none; }
+  main { max-width: 560px; margin: 0 auto; padding: 96px 20px 64px; position: relative; }
+  #knot { position: absolute; top: 64px; right: 4px; width: 120px; height: 120px; cursor: grab; touch-action: none; }
   #knot:active { cursor: grabbing; }
-  h1 { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 0 0 28px; }
-  p { margin: 0 0 20px; max-width: 34em; }
-  a { color: #111; text-decoration: underline; text-decoration-color: #c8c8c4; text-underline-offset: 3px; }
-  a:hover { text-decoration-color: #111; }
-  h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8a8a86; margin: 48px 0 14px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { margin: 0 0 10px; }
-  li span { color: #6f6f6a; }
-  .links { margin-top: 56px; color: #6f6f6a; font-size: 15px; }
-  .links a { margin-right: 18px; }
+  header { margin-bottom: 64px; }
+  h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; }
+  h1 { font-size: 2.4rem; line-height: 1.1; margin: 0; }
+  section { padding-top: 32px; margin-bottom: 56px; border-top: 1px solid var(--rule); }
+  h2 { font-size: 1.5rem; margin: 0 0 16px; }
+  p { margin: 0 0 14px; }
+  a { color: var(--text); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: text-decoration-color 0.15s; }
+  a:hover { text-decoration-color: var(--accent); }
+  .list { list-style: none; padding: 0; margin: 0; }
+  .list li { padding: 10px 0; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
+  .list li > a { font-family: var(--serif); font-size: 1.1rem; }
+  .meta { color: var(--muted); font-size: 0.85rem; }
+  footer { padding-top: 32px; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+  footer a { color: var(--muted); }
+  footer a + a { margin-left: 16px; }
+  .email { white-space: nowrap; }
+  .keep-case { text-transform: none; }
   @media (max-width: 560px) {
-    main { padding-top: 48px; }
-    #knot { width: 104px; height: 104px; top: 28px; right: 0; }
-    h1 { max-width: 55%; }
+    main { padding-top: 64px; }
+    #knot { width: 92px; height: 92px; top: 44px; right: 0; }
   }
 </style>
 </head>
 <body>
 <main>
   <canvas id="knot" aria-label="Draggable chrome torus knot"></canvas>
-  <h1>Rishabh Shah</h1>
+  <header><h1>Rishabh Shah</h1></header>
 
-  <p>I&rsquo;m an MTS at <a href="https://www.mercor.com/">Mercor</a> in San Francisco, working on improving Studio QC to scale RL environment quality.</p>
+  <section id="about">
+    <h2>about</h2>
+    <p>I&rsquo;m an MTS at <a href="https://www.mercor.com/">Mercor</a> in San Francisco, working on improving Studio QC to scale RL environment quality.</p>
+    <p>Previously, I was an engineer at Sepal AI (acquired by Mercor) and at Pump.</p>
+    <p>I graduated from UT Austin in 2022, studying Mechanical Engineering and Computer Science.</p>
+    <p>Outside work: hacking projects, working out, reading, playing 2k, investing in real estate, watching the Dallas Cowboys, and playing chess.</p>
+    <p><span class="email">shahrishabh7 [at] gmail [dot] com</span></p>
+  </section>
 
-  <p>Previously, I was an engineer at Sepal AI (acquired by Mercor) and at Pump. I graduated from UT Austin in 2022, studying Mechanical Engineering and Computer Science.</p>
+  <section id="work">
+    <h2>selected work</h2>
+    <ul class="list">
+      <li><a href="https://www.mercor.com/">Mercor — Studio QC</a><span class="meta">evals &amp; QC for RL environments</span></li>
+      <li><a href="/portfolio/">MosebyAI</a><span class="meta">AI agent for rental property management</span></li>
+      <li><a href="/portfolio/">MLAgent</a><span class="meta">research agent, SF AGI hackathon</span></li>
+      <li><a href="/portfolio/">STR Listing Evaluator</a><span class="meta">Airbnb listing evaluations</span></li>
+      <li><a href="/portfolio/">QRApp</a><span class="meta">iOS NFC contact cards</span></li>
+    </ul>
+  </section>
 
-  <p>Outside work: hacking projects, working out, reading, playing 2k, investing in real estate, watching the Dallas Cowboys, and playing chess.</p>
-
-  <h2>Selected work</h2>
-  <ul>
-    <li><a href="https://www.mercor.com/">Mercor — Studio QC</a> <span>· evals &amp; QC for RL environments</span></li>
-    <li><a href="/portfolio/#mosebyai">MosebyAI</a> <span>· AI agent for rental property management</span></li>
-    <li><a href="/portfolio/#mlagent">MLAgent</a> <span>· research agent, SF AGI hackathon</span></li>
-    <li><a href="/portfolio/#str-listing-evaluator">STR Listing Evaluator</a> <span>· Airbnb listing evaluations</span></li>
-    <li><a href="/portfolio/#qrapp">QRApp</a> <span>· iOS NFC contact cards</span></li>
-  </ul>
-
-  <p class="links">
-    <a href="https://github.com/shahrishabh7">GitHub</a>
-    <a href="https://www.linkedin.com/in/shahrishabh2022/">LinkedIn</a>
-    <a href="https://twitter.com/shahrishabh77">Twitter</a>
-    <a href="/cv/">CV</a>
-  </p>
+  <footer>
+    <a class="keep-case" href="https://github.com/shahrishabh7">GitHub</a>
+    <a href="https://www.linkedin.com/in/shahrishabh2022/">linkedin</a>
+    <a class="keep-case" href="https://twitter.com/shahrishabh77">X</a>
+    <a class="keep-case" href="/cv/">CV</a>
+  </footer>
 </main>
 
 <script type="importmap">
@@ -76,7 +94,6 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
 camera.position.z = 6.2;
-
 const knot = new THREE.Mesh(
   new THREE.TorusKnotGeometry(1.15, 0.36, 220, 36),
   new THREE.MeshStandardMaterial({ color: 0xd9d9d9, metalness: 1, roughness: 0.12 })
@@ -85,13 +102,8 @@ scene.add(knot);
 scene.add(new THREE.AmbientLight(0xffffff, 0.7));
 const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(3, 4, 5); scene.add(key);
 const rim = new THREE.DirectionalLight(0xbcd2ff, 1.1); rim.position.set(-4, -2, -3); scene.add(rim);
-
-function resize() {
-  const s = canvas.clientWidth;
-  renderer.setSize(s, s, false);
-}
+function resize() { const s = canvas.clientWidth; renderer.setSize(s, s, false); }
 resize(); addEventListener('resize', resize);
-
 let vx = 0.004, vy = 0.006, dragging = false, px = 0, py = 0;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
@@ -103,7 +115,6 @@ canvas.addEventListener('pointermove', e => {
   px = e.clientX; py = e.clientY;
 });
 addEventListener('pointerup', () => dragging = false);
-
 (function tick() {
   requestAnimationFrame(tick);
   if (!dragging && !reduced) {
